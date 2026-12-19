@@ -1,0 +1,8 @@
+{
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\Program Files (x86)\\Dev-Cpp\\MinGW64\\bin;${env:PATH}"
+  },
+  "files.associations": {
+    "*.c": "c"
+  }
+}

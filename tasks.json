@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build C Memory Simulator",
+      "type": "shell",
+      "command": "C:\\Program Files (x86)\\Dev-Cpp\\MinGW64\\bin\\gcc.exe",
+      "args": [
+        "-Wall",
+        "-Wextra",
+        "-std=c99",
+        "-O2",
+        "${workspaceFolder}\\memory_sim.c",
+        "-o",
+        "${workspaceFolder}\\memory_sim.exe",
+        "-lws2_32"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "detail": "Compile memory_sim.c with MinGW64 GCC and Winsock2"
+    },
+    {
+      "label": "Run Localhost Server (Animated Webpage)",
+      "type": "shell",
+      "dependsOn": "Build C Memory Simulator",
+      "command": "${workspaceFolder}\\memory_sim.exe",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "detail": "Start C HTTP localhost server and print clickable localhost link"
+    },
+    {
+      "label": "Run C CLI Mode (Terminal Tables)",
+      "type": "shell",
+      "dependsOn": "Build C Memory Simulator",
+      "command": "${workspaceFolder}\\memory_sim.exe",
+      "args": ["--cli"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "detail": "Run interactive C CLI mode for Worst Fit, Best Fit, First Fit"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OS Contiguous Memory Allocation Simulator — C + Animated Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <h1>Contiguous Memory Allocation Simulator</h1>
+          <p class="subtitle">Operating System Concepts • C Engine (Worst Fit, Best Fit, First Fit)</p>
+        </div>
+      </div>
+      <div class="status-group">
+        <span id="engineBadge" class="badge badge-checking">Connecting to C Engine…</span>
+        <span class="badge badge-mode" id="modeBadge">Fixed Partitions</span>
+      </div>
+    </header>
+
+    <!-- Configuration Panel -->
+    <section class="panel config-panel">
+      <div class="config-grid">
+        <div class="input-group">
+          <label for="blocksInput">
+            Memory Blocks (KB)
+            <span class="hint">Comma-separated</span>
+          </label>
+          <input id="blocksInput" type="text" value="100, 500, 200, 300, 600" spellcheck="false" />
+          <div id="blocksPreview" class="chip-preview"></div>
+        </div>
+
+        <div class="input-group">
+          <label for="processesInput">
+            Process Queue (KB)
+            <span class="hint">Comma-separated</span>
+          </label>
+          <input id="processesInput" type="text" value="212, 417, 112, 426" spellcheck="false" />
+          <div id="processesPreview" class="chip-preview"></div>
+        </div>
+
+        <div class="input-group options-group">
+          <label>Partitioning &amp; View</label>
+          <div class="segmented-row">
+            <div class="segmented" role="group" aria-label="Partition Mode">
+              <button type="button" class="seg-btn active" data-mode="fixed">Fixed Partitions</button>
+              <button type="button" class="seg-btn" data-mode="dynamic">Dynamic Splitting</button>
+            </div>
+            <div class="segmented" role="group" aria-label="View Filter">
+              <button type="button" class="view-btn active" data-view="all">Compare All 3</button>
+              <button type="button" class="view-btn" data-view="worst_fit">Worst Fit</button>
+              <button type="button" class="view-btn" data-view="best_fit">Best Fit</button>
+              <button type="button" class="view-btn" data-view="first_fit">First Fit</button>
+            </div>
+          </div>
+          <div class="preset-row">
+            <span class="preset-label">Presets:</span>
+            <button type="button" class="preset-btn" data-preset="textbook">Textbook Classic</button>
+            <button type="button" class="preset-btn" data-preset="frag">Fragmentation Trap</button>
+            <button type="button" class="preset-btn" data-preset="tight">Tight Fit</button>
+            <button type="button" class="preset-btn" data-preset="random">Randomize</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="transport-bar">
+        <div class="transport-buttons">
+          <button id="runBtn" class="btn btn-primary">▶ Run &amp; Animate</button>
+          <button id="playPauseBtn" class="btn btn-secondary" disabled>⏸ Pause</button>
+          <button id="prevBtn" class="btn btn-ghost" disabled>⏮ Prev</button>
+          <button id="nextBtn" class="btn btn-ghost" disabled>⏭ Next</button>
+          <button id="resetBtn" class="btn btn-ghost" disabled>↺ Reset</button>
+        </div>
+        <div class="speed-control">
+          <label for="speedSlider">Speed: <strong id="speedLabel">1.0×</strong></label>
+          <input id="speedSlider" type="range" min="0.4" max="3" step="0.2" value="1" />
+        </div>
+        <div id="timelineStatus" class="timeline-status">Ready to simulate</div>
+      </div>
+    </section>
+
+    <!-- Incoming Process Queue Visualizer -->
+    <section class="panel queue-panel">
+      <div class="section-head">
+        <h2>Incoming Process Queue</h2>
+        <div class="legend">
+          <span class="leg-item"><i class="dot dot-allocated"></i>Allocated</span>
+          <span class="leg-item"><i class="dot dot-frag"></i>Internal Frag / Waste</span>
+          <span class="leg-item"><i class="dot dot-scan"></i>Scanning / Eligible</span>
+          <span class="leg-item"><i class="dot dot-reject"></i>Too Small</span>
+          <span class="leg-item"><i class="dot dot-free"></i>Free Hole</span>
+        </div>
+      </div>
+      <div id="processQueueStrip" class="process-queue-strip"></div>
+    </section>
+
+    <!-- Algorithm Cards Grid -->
+    <main id="algoGrid" class="algo-grid"></main>
+
+    <!-- Comparison Summary Panel -->
+    <section class="panel summary-panel">
+      <div class="section-head">
+        <h2>Algorithm Comparison Summary (Computed in C)</h2>
+        <span class="hint" id="summaryModeNote">Showing metrics for Fixed Partitions</span>
+      </div>
+      <div class="table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Technique</th>
+              <th>Rule</th>
+              <th>Allocated Processes</th>
+              <th>Memory Used</th>
+              <th>Utilization</th>
+              <th>Internal Frag</th>
+              <th>Free Holes</th>
+              <th>Block Scans</th>
+            </tr>
+          </thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
